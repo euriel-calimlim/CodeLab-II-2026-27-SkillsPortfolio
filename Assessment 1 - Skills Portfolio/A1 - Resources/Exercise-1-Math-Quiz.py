@@ -3,7 +3,7 @@ from tkinter import messagebox
 import random
 
 #Creating variables for colors to be used for this UI.
-BG = "#f3efe6"
+BG = "#e1ba60"
 CARD = "#fffdf8"
 LINE = "#e2dccd"
 TEXT = "#3d4852"
@@ -140,13 +140,13 @@ def isCorrect(event=None):
         e.delete(0, END)
 
         l_msg.configure(
-            text="Not quite. Try again for 5 points",
+            text="Not quite. Please try again for 5 points",
             fg=BAD
         )
         return
 
     else:
-        msg = f"Wrong again. The answer was {answer}"
+        msg = f"Incorrect again. The answer was {answer}"
         colour = BAD
 
     #Moves to the next question or else it show results after the tenth question.
@@ -210,16 +210,19 @@ result = Frame(
     highlightbackground=LINE, highlightthickness=1
 )
 
-# Menu Screen
+# Main title
+#Menu Screen
 Label(
-    menu, text="Maths Quiz",
-    bg=CARD, fg=TEXT,
+    menu,
+    text="Maths Quiz",
+    bg=CARD,
+    fg=TEXT,
     font=(FONT, 28, "bold")
 ).grid(row=0, pady=5)
 
 Label(
     menu,
-    text="10 questions.Please choose a difficulty.",
+    text="10 questions. Please choose a difficulty.",
     bg=CARD, fg=GREY,
     font=(FONT, 11)
 ).grid(row=1, pady=10)
