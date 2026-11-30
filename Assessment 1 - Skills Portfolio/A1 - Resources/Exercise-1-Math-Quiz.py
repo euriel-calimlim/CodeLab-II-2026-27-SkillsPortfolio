@@ -285,6 +285,20 @@ e = Entry(
     highlightcolor=ACCENT
 )
 
+e.grid(row=3, ipady=5)
+# Allow Enter key to submit the answer. more user friendly and accesible.
+e.bind("<Return>", isCorrect)
+
+#Label used to display feedback messages.
+l_msg = Label(
+    quiz,
+    bg=CARD,
+    fg=TEXT,
+    height=2,
+    font=(FONT, 11, "bold")
+)
+l_msg.grid(row=4, pady=5)
+
 Button(
     quiz,
     text="Submit",
