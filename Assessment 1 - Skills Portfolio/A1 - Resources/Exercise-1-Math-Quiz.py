@@ -27,8 +27,9 @@ def randomInt(level):
         return random.randint(0, 9)
     elif level == 2:
         return random.randint(10, 99)
+   #changed to make it 4 digits.
     else:
-        return random.randint(100, 999)
+        return random.randint(1000, 9999)
 
 
 # Randomly choose addition or subtraction
@@ -184,3 +185,196 @@ def displayResults():
     l_comment.configure(text=comment)
 
     show(result)
+
+
+# Main Window
+root = Tk()
+root.title("Maths Quiz")
+root.geometry("480x520")
+root.minsize(460, 500)
+root.config(bg=BG)
+
+#Create three screens using frames
+menu = Frame(
+    root, bg=CARD, padx=40, pady=30,
+    highlightbackground=LINE, highlightthickness=1
+)
+
+quiz = Frame(
+    root, bg=CARD, padx=40, pady=30,
+    highlightbackground=LINE, highlightthickness=1
+)
+
+result = Frame(
+    root, bg=CARD, padx=40, pady=30,
+    highlightbackground=LINE, highlightthickness=1
+)
+
+# Menu Screen
+Label(
+    menu, text="Maths Quiz",
+    bg=CARD, fg=TEXT,
+    font=(FONT, 28, "bold")
+).grid(row=0, pady=5)
+
+Label(
+    menu,
+    text="10 questions.Please choose a difficulty.",
+    bg=CARD, fg=GREY,
+    font=(FONT, 11)
+).grid(row=1, pady=10)
+
+Button(
+    menu, text="Easy",
+    width=22, bg=GREEN, fg="white",
+    relief="flat", cursor="hand2",
+    font=(FONT, 12, "bold"),
+    command=easy
+).grid(row=2, pady=6)
+
+Button(
+    menu, text="Moderate",
+    width=22, bg=AMBER, fg="white",
+    relief="flat", cursor="hand2",
+    font=(FONT, 12, "bold"),
+    command=moderate
+).grid(row=3, pady=6)
+
+Button(
+    menu, text="Advanced",
+    width=22, bg=ROSE, fg="white",
+    relief="flat", cursor="hand2",
+    font=(FONT, 12, "bold"),
+    command=advanced
+).grid(row=4, pady=6)
+
+Label(
+    menu,
+    text="*Each correct answer contains 10 points.You get a second try after a wrong attempt, however it only contains 5 points. ",
+    bg=CARD, fg=GREY,
+    font=(FONT, 7)
+).grid(row=5, pady=15)
+
+
+#Quiz Screen
+l_level = Label(quiz, bg=CARD, font=(FONT, 12, "bold"))
+l_level.grid(row=0)
+
+l_q = Label(quiz, bg=CARD, fg=GREY, font=(FONT, 11))
+l_q.grid(row=1)
+
+l_prob = Label(
+    quiz,
+    bg=CARD,
+    fg=TEXT,
+    font=(FONT, 40, "bold")
+)
+l_prob.grid(row=2, pady=15)
+
+e = Entry(
+    quiz,
+    font=(FONT, 22),
+    width=8,
+    justify="center",
+    bg="white",
+    fg=TEXT,
+    insertbackground=TEXT,
+    relief="flat",
+    highlightthickness=2,
+    highlightbackground=LINE,
+    highlightcolor=ACCENT
+)
+
+Button(
+    quiz,
+    text="Submit",
+    width=22,
+    bg=ACCENT,
+    fg="white",
+    relief="flat",
+    cursor="hand2",
+    font=(FONT, 12, "bold"),
+    command=isCorrect
+).grid(row=5, pady=4)
+
+#Returns to difficulty screen during the quiz if user quits.
+Button(
+    quiz,
+    text="← Main Menu",
+    width=22,
+    bg=GREY,
+    fg="white",
+    relief="flat",
+    cursor="hand2",
+    font=(FONT, 12, "bold"),
+    command=returnMenu
+).grid(row=6, pady=4)
+
+l_score = Label(
+    quiz,
+    bg=CARD,
+    fg=GREY,
+    font=(FONT, 12, "bold")
+)
+l_score.grid(row=7, pady=10)
+
+#Results Screen
+Label(
+    result,
+    text="Quiz Complete",
+    bg=CARD,
+    fg=GREY,
+    font=(FONT, 14)
+).grid(row=0)
+
+l_rank = Label(
+    result,
+    bg=CARD,
+    fg=AMBER,
+    font=(FONT, 60, "bold")
+)
+l_rank.grid(row=1)
+
+l_final = Label(
+    result,
+    bg=CARD,
+    fg=TEXT,
+    font=(FONT, 16, "bold")
+)
+l_final.grid(row=2)
+
+l_comment = Label(
+    result,
+    bg=CARD,
+    fg=GREY,
+    font=(FONT, 11)
+)
+l_comment.grid(row=3, pady=10)
+
+Button(
+    result,
+    text="Play Again",
+    width=22,
+    bg=ACCENT,
+    fg="white",
+    relief="flat",
+    cursor="hand2",
+    font=(FONT, 12, "bold"),
+    command=displayMenu
+).grid(row=4, pady=6)
+
+Button(
+    result,
+    text="Quit",
+    width=22,
+    bg=BAD,
+    fg="white",
+    relief="flat",
+    cursor="hand2",
+    font=(FONT, 12, "bold"),
+    command=root.destroy
+).grid(row=5, pady=6)
+
+#Starts the program on the difficulty menu/ the main menu.
+displayMenu()
+root.mainloop()
