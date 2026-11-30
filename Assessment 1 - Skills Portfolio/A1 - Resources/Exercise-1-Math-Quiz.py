@@ -15,3 +15,8 @@ ROSE = "#c9777a"
 GOOD = "#0dcc33"
 BAD = "#e60a0a"
 FONT = "Segoe UI"
+
+levels = ["", "Easy", "Moderate", "Advanced"]
+level_colours = ["", GREEN, AMBER, ROSE]
+# Stores all information about an ongoing game
+game = {"score": 0,"q": 0,"tries": 1, "level": 1,"n1": 0,"n2": 0,"op": "+"}
