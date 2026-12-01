@@ -95,4 +95,32 @@ except TclError as error:
     print("Image problem:", error)
     laughLabel = Label(box, text="HA HA HA!", bg="#fdfbf5", fg="#e76f51", font=(TITLE_FONT, 20, "bold"))
 
+#Buttons
+Button(main, text="Alexa tell me a Joke", bg="#e76f51", fg="white", activebackground="#d4583a",
+       activeforeground="white", relief="flat", cursor="hand2", font=(BODY_FONT, 14, "bold"),
+       pady=6, command=tellJoke).grid(row=3, column=0, columnspan=2, sticky="we", pady=(0, 10))
+
+#These two start disabled (greyed out) and are switched on where its able to be clickable once a joke is showing 
+punchBtn = Button(main, text="Show Punchline", bg="#f4f1de", fg="#264653", activebackground="#e3dfc8",
+                  activeforeground="#264653", disabledforeground="#9aa8a6", relief="flat", cursor="hand2",
+                  font=(BODY_FONT, 13, "bold"), pady=5, state=DISABLED, command=showPunchline)
+punchBtn.grid(row=4, column=0, sticky="we", padx=(0, 5))
+
+nextBtn = Button(main, text="Next Joke", bg="#f4f1de", fg="#264653", activebackground="#e3dfc8",
+                 activeforeground="#264653", disabledforeground="#9aa8a6", relief="flat", cursor="hand2",
+                 font=(BODY_FONT, 13, "bold"), pady=5, state=DISABLED, command=tellJoke)
+nextBtn.grid(row=4, column=1, sticky="we", padx=(5, 0))
+
+Button(main, text="Quit", bg="#1b3340", fg="#f4f1de", activebackground="#12252f",
+       activeforeground="#f4f1de", relief="flat", cursor="hand2", font=(BODY_FONT, 13, "bold"),
+       pady=5, command=root.destroy).grid(row=5, column=0, columnspan=2, sticky="we", pady=(10, 0))
+
+l_count = Label(main, text="Jokes told: 0", bg="#264653", fg="#a8c3c4", font=(BODY_FONT, 12))
+l_count.grid(row=6, column=0, columnspan=2, pady=(12, 0))
+
+#Uniform makes both columns the same width, so the two joke buttons match and are neatly arranged.
+main.columnconfigure(0, weight=1, uniform="same")
+main.columnconfigure(1, weight=1, uniform="same")
+
+root.mainloop()
 
