@@ -114,3 +114,49 @@ def pickRow(event):
     if len(picked) > 0:
         e_search.delete(0, END)
         e_search.insert(0, str(table.item(picked[0])["values"][1]))
+
+#Menu options 
+def viewAll():
+    showStudents(students, "All student records", True)
+    if len(students) == 0:
+        status("No students loaded. Check that studentMarks.txt is in the same folder as this file.", False)
+
+
+def showOne(event=None):
+    #event=None means this works for the menu button and for pressing Enter in the search box
+    s = findStudent(e_search.get())
+    if s is None:
+        status("No student found. Type a name or a student number first.", False)
+        return
+    showStudents([s], "Individual student record")  #The table needs a list, so the one student goes in []
+
+
+def showExtreme(highest):
+    #One function for both option 3 and 4: highest=True finds the top mark, False the lowest
+    if len(students) == 0:
+        status("There are no students loaded.", False)
+        return
+    totals = []
+    for s in students:
+        totals.append(getTotal(s))
+    if highest:
+        best = max(totals)
+        title = "Student with the highest total score"
+    else:
+        best = min(totals)
+        title = "Student with the lowest total score"
+    chosen = [] #A list instead of one student, because two could tie
+    for s in students:
+        if getTotal(s) == best:
+            chosen.append(s)
+    showStudents(chosen, title)
+
+
+def sortStudents(descending):
+    #sorted() makes a new ordered copy: key=getTotal sorts by overall mark and reverse=True gives highest first. The order in the file does not change
+    ordered = sorted(students, key=getTotal, reverse=descending)
+    if descending:
+        title = "Sorted by overall mark (highest first)"
+    else:
+        title = "Sorted by overall mark (lowest first)"
+    showStudents(ordered, title, True)
