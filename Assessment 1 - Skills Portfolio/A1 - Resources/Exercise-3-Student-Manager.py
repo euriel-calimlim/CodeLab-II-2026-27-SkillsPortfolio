@@ -82,3 +82,35 @@ def status(message, good):
         l_status.configure(text=message, fg="#2a7f62")
     else:
         l_status.configure(text=message, fg="#b3261e")
+
+def showStudents(chosen, title, summary=False):
+    #Every menu option ends up here, so the table always has the same format.
+    #chosen = the list of students to show, summary = whether to show the average
+    l_title.configure(text=title)
+    l_status.configure(text="")
+    table.delete(*table.get_children()) #Clear the old rows before adding the new ones
+    total = 0
+    for i, s in enumerate(chosen): #Enumerate gives the row number i as well as the student
+        coursework, percent, grade = getResults(s)
+        row = (s["name"], s["code"], str(coursework) + " / 60", str(s["exam"]) + " / 100",
+               str(round(percent, 1)) + "%", grade)
+        if i % 2 == 0: #Even rows and odd rows get different colours (see tag_configure)
+            tag = "even"
+        else:
+            tag = "odd"
+        table.insert("", END, values=row, tags=(tag,))
+        total += percent
+    if summary and len(chosen) > 0:
+        #The average is the total of all the percentages divided by the number of students
+        l_summary.configure(text="Number of students: " + str(len(chosen)) +
+                            "          Average percentage: " + str(round(total / len(chosen), 1)) + "%")
+    else:
+        l_summary.configure(text="")
+
+
+def pickRow(event):
+    #Runs when a row is clicked: copies that student's number into the search box, so options 2, 7 and 8 work without typing. [1] is the second column, the student number
+    picked = table.selection()
+    if len(picked) > 0:
+        e_search.delete(0, END)
+        e_search.insert(0, str(table.item(picked[0])["values"][1]))
