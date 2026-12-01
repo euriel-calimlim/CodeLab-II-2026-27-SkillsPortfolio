@@ -184,3 +184,36 @@ def deleteStudent():
         saveStudents() #Update the file so the delete is permanent
         showStudents(students, "All student records", True)
         status(s["name"] + " was deleted and the file was updated.", True)
+   
+    #The Add/Update popup 
+def openForm(title, student):
+    #One popup window does both jobs: student is None when adding a new student,or the student's dictionary when updating, so the same code is reused
+    win = Toplevel(root) #Toplevel is a second window on top of the main one
+    win.title(title)
+    win.config(bg="#fdfbf5", padx=25, pady=20)
+    win.resizable(False, False)
+    form["win"] = win
+    form["student"] = student
+    form["entries"] = []
+
+    labels = ["Name", "Student number (1000-9999)", "Coursework 1 (out of 20)",
+              "Coursework 2 (out of 20)", "Coursework 3 (out of 20)", "Exam mark (out of 100)"]
+    values = ["", "", "", "", "", ""]
+    if student is not None: #When updating, the boxes start with the old details
+        values = [student["name"], student["code"], student["marks"][0],
+                  student["marks"][1], student["marks"][2], student["exam"]]
+
+    Label(win, text=title, bg="#fdfbf5", fg="#e76f51", font=(TITLE_FONT, 16, "bold")).grid(row=0, column=0, columnspan=2, pady=(0, 12))
+    for i in range(6): #A loop builds the six label + entry pairs
+        Label(win, text=labels[i], bg="#fdfbf5", fg="#264653", font=(BODY_FONT, 12)).grid(row=i + 1, column=0, sticky=W, pady=4)
+        entry = Entry(win, font=(BODY_FONT, 12), width=18, relief="solid", bd=1)
+        entry.insert(0, str(values[i]))
+        entry.grid(row=i + 1, column=1, padx=(10, 0), pady=4)
+        form["entries"].append(entry) #saved in the list so saveForm() can read them later
+    form["entries"][0].focus()
+
+    form["error"] = Label(win, text="", bg="#fdfbf5", fg="#b3261e", font=(BODY_FONT, 11, "bold"))
+    form["error"].grid(row=7, column=0, columnspan=2, pady=6)
+    Button(win, text="Save", command=saveForm, bg="#e76f51", fg="white", activebackground="#d4583a",
+           activeforeground="white", relief="flat", cursor="hand2", font=(BODY_FONT, 13, "bold"),
+           pady=4).grid(row=8, column=0, columnspan=2, sticky="we")
