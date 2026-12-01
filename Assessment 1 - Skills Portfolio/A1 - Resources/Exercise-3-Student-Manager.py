@@ -64,3 +64,21 @@ def getResults(s):
     else:
         grade = "F"
     return coursework, percent, grade
+
+def findStudent(text):
+    #Looks for a student by exact student number or by any part of their name, so typing "jake" finds "Jake Hobbs". It returns the student, or None if nobody matches
+    text = text.strip().lower() #lower() makes the search ignore capital letters
+    if text == "":
+        return None
+    for s in students:
+        if text == str(s["code"]) or text in s["name"].lower():
+            return s
+    return None
+
+
+def status(message, good):
+    #Shows a message under the table: green when it worked, red when something went wrong
+    if good:
+        l_status.configure(text=message, fg="#2a7f62")
+    else:
+        l_status.configure(text=message, fg="#b3261e")
