@@ -217,3 +217,54 @@ def openForm(title, student):
     Button(win, text="Save", command=saveForm, bg="#e76f51", fg="white", activebackground="#d4583a",
            activeforeground="white", relief="flat", cursor="hand2", font=(BODY_FONT, 13, "bold"),
            pady=4).grid(row=8, column=0, columnspan=2, sticky="we")
+
+def saveForm():
+    values = []
+    for entry in form["entries"]:
+        values.append(entry.get().strip()) #Collect the text from all six boxes
+    name = values[0]
+
+    #Every check happens before anything is saved, and each one stops the function with return and shows a message in the popup, so bad data never reaches the file
+    try:
+        code = int(values[1])
+        marks = [int(values[2]), int(values[3]), int(values[4]), int(values[5])]
+    except ValueError: #int() fails if the user typed letters or left a box empty
+        form["error"].configure(text="The number and marks must be whole numbers")
+        return
+    if name == "" or "," in name: #A comma in a name would break the comma-separated file
+        form["error"].configure(text="Enter a name (commas are not allowed)")
+        return
+    if code < 1000 or code > 9999:
+        form["error"].configure(text="Student number must be 1000 to 9999")
+        return
+    limits = [20, 20, 20, 100] #Maximum for each of the three coursework marks, then the exam
+    for i in range(4):
+        if marks[i] < 0 or marks[i] > limits[i]:
+            form["error"].configure(text="Marks must be between 0 and " + str(limits[i]))
+            return
+    for s in students:
+    # "is not" lets a student keep their own number when being updated, but blocks a number that belongs to someone else
+        if s["code"] == code and s is not form["student"]:
+            form["error"].configure(text="That student number is already taken.")
+            return
+
+    if form["student"] is None:
+        #Adding: marks[:3] is the first three values (coursework), marks[3] is the exam
+        students.append({"code": code, "name": name, "marks": marks[:3], "exam": marks[3]})
+        message = name + " was added and the file was updated."
+    else:
+        #Updating: change the existing dictionary in place
+        s = form["student"]
+        s["code"] = code
+        s["name"] = name
+        s["marks"] = marks[:3]
+        s["exam"] = marks[3]
+        message = name + " was updated and the file was updated."
+    saveStudents() #Write the change to studentMarks.txt
+    form["win"].destroy() #Closes the popup
+    showStudents(students, "All student records", True)
+    status(message, True)
+
+
+#Loads the students once when the program starts, into a list that all the functions use
+students = loadStudents()
