@@ -328,3 +328,30 @@ e_search.bind("<Return>", showOne) #Pressing Enter in the box does the same as o
 
 l_title = Label(right, text="", bg="#fdfbf5", fg="#e76f51", font=(TITLE_FONT, 16, "bold"))
 l_title.grid(row=1, column=0, sticky=W, pady=(12, 6))
+
+#The table: show="headings" hides the empty first column, and the six columns are setup in a loop with a heading, a width and an alignment (names left, everything else centred)
+columns = ("name", "number", "coursework", "exam", "overall", "grade")
+table = ttk.Treeview(right, columns=columns, show="headings", selectmode="browse")
+headings = ["Student Name", "Student Number", "Coursework", "Exam", "Overall %", "Grade"]
+widths = [230, 120, 110, 100, 100, 70]
+for i in range(6):
+    table.heading(columns[i], text=headings[i])
+    if i == 0:
+        table.column(columns[i], width=widths[i], anchor=W)
+    else:
+        table.column(columns[i], width=widths[i], anchor=CENTER)
+table.tag_configure("even", background="#fdfbf5") #These two tags give the striped rows
+table.tag_configure("odd", background="#f1ece0")
+table.bind("<<TreeviewSelect>>", pickRow)  #Runs pickRow whenever a row is clicked
+table.grid(row=2, column=0, sticky="nsew")
+scroll = Scrollbar(right, command=table.yview)
+scroll.grid(row=2, column=1, sticky="ns")
+table.configure(yscrollcommand=scroll.set)  #Links the scrollbar and the table both ways
+
+l_summary = Label(right, text="", bg="#fdfbf5", fg="#264653", font=(BODY_FONT, 13, "bold"))
+l_summary.grid(row=3, column=0, sticky=W, pady=(10, 0))
+l_status = Label(right, text="", bg="#fdfbf5", font=(BODY_FONT, 12, "bold"))
+l_status.grid(row=4, column=0, sticky=W, pady=(4, 0))
+
+viewAll() #Show every student as soon as the program opens
+root.mainloop()
