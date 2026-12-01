@@ -43,3 +43,24 @@ def saveStudents():
         file.write(str(s["code"]) + "," + s["name"] + "," + str(s["marks"][0]) + "," +
                    str(s["marks"][1]) + "," + str(s["marks"][2]) + "," + str(s["exam"]) + "\n")
     file.close()
+    
+def getTotal(s):
+    #Coursework (3 marks out of 20) plus the exam (out of 100) = a mark out of 160
+    return sum(s["marks"]) + s["exam"]
+
+
+def getResults(s):
+    #Returns three values: the coursework total, the overall percentage and the grade
+    coursework = sum(s["marks"])
+    percent = getTotal(s) / 160 * 100 #The percentage is out of 160, as the brief says
+    if percent >= 70:
+        grade = "A"
+    elif percent >= 60:
+        grade = "B"
+    elif percent >= 50:
+        grade = "C"
+    elif percent >= 40:
+        grade = "D"
+    else:
+        grade = "F"
+    return coursework, percent, grade
