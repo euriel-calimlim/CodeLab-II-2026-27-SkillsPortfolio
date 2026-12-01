@@ -160,3 +160,27 @@ def sortStudents(descending):
     else:
         title = "Sorted by overall mark (lowest first)"
     showStudents(ordered, title, True)
+
+def addStudent():
+    openForm("Add a student", None) #None means there is no existing student to fill in
+
+
+def updateStudent():
+    s = findStudent(e_search.get())
+    if s is None:
+        status("No student found. Type a name or a student number first.", False)
+        return
+    openForm("Update student", s) #The popup is filled in with this student's details
+
+
+def deleteStudent():
+    s = findStudent(e_search.get())
+    if s is None:
+        status("No student found. Type a name or a student number first.", False)
+        return
+    #askyesno returns True only if the user clicks Yes, which protects against accidents
+    if messagebox.askyesno("Delete student", "Delete " + s["name"] + " (" + str(s["code"]) + ")?"):
+        students.remove(s)
+        saveStudents() #Update the file so the delete is permanent
+        showStudents(students, "All student records", True)
+        status(s["name"] + " was deleted and the file was updated.", True)
