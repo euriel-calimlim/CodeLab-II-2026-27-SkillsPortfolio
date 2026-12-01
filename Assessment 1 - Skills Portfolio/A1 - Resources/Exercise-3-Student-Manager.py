@@ -268,3 +268,63 @@ def saveForm():
 
 #Loads the students once when the program starts, into a list that all the functions use
 students = loadStudents()
+
+#Main window
+root = Tk()
+root.title("Student Manager")
+root.geometry("1150x640")
+root.minsize(1000, 560)
+root.config(bg="#264653")
+#weight=1 tells the right-hand column and the row to take any extra space, so the table gets bigger when the window is maximised while the menu stays the same width
+root.columnconfigure(1, weight=1)
+root.rowconfigure(0, weight=1)
+
+style = ttk.Style()
+style.theme_use("clam")
+style.configure("Treeview", background="#fdfbf5", fieldbackground="#fdfbf5", foreground="#264653",
+                rowheight=32, font=(BODY_FONT, 12), borderwidth=0)
+style.configure("Treeview.Heading", background="#264653", foreground="#f4f1de", font=(BODY_FONT, 12, "bold"),
+                relief="flat", padding=8)
+style.map("Treeview.Heading", background=[("active", "#1b3340")])
+style.map("Treeview", background=[("selected", "#e76f51")], foreground=[("selected", "white")])
+
+# left side: the menu
+sidebar = Frame(root, bg="#264653", padx=20, pady=20)
+sidebar.grid(row=0, column=0, sticky="ns")
+Label(sidebar, text="Student\nManager", bg="#264653", fg="#f4f1de", font=(TITLE_FONT, 26, "bold"),
+      justify=LEFT).pack(anchor=W, pady=(0, 15))
+
+#Each menu item is a pair of (button text, function to run). lambda is used where the function needs an argument, because command= can only call a function with no brackets
+menuItems = [("View all student records", viewAll),
+             ("View individual record", showOne),
+             ("Highest total score", lambda: showExtreme(True)),
+             ("Lowest total score", lambda: showExtreme(False)),
+             ("Sort: Highest first", lambda: sortStudents(True)),
+             ("Sort: Lowest first", lambda: sortStudents(False)),
+             ("Add a student record", addStudent),
+             ("Delete a student record", deleteStudent),
+             ("Update a student record", updateStudent)]
+for text, command in menuItems: #One loop makes all the menu buttons instead of nine copies
+    Button(sidebar, text=text, command=command, width=26, anchor=W, bg="#f4f1de", fg="#264653",
+           activebackground="#e3dfc8", relief="flat", cursor="hand2", font=(BODY_FONT, 12, "bold"),
+           padx=10, pady=5).pack(pady=3)
+Button(sidebar, text="Quit", command=root.destroy, width=26, bg="#1b3340", fg="#f4f1de",
+       activebackground="#12252f", activeforeground="#f4f1de", relief="flat", cursor="hand2",
+       font=(BODY_FONT, 12, "bold"), pady=5).pack(pady=(25, 0))
+
+#On the right side: search bar, title, table, summary and a status line
+right = Frame(root, bg="#fdfbf5", padx=20, pady=15)
+right.grid(row=0, column=1, sticky="nsew", padx=(0, 20), pady=20)
+right.columnconfigure(0, weight=1)
+right.rowconfigure(2, weight=1) #Row 2 is the table, so it takes the spare height
+
+bar = Frame(right, bg="#fdfbf5")
+bar.grid(row=0, column=0, columnspan=2, sticky="we")
+Label(bar, text="Student name or number (click a row, or type)", bg="#fdfbf5",
+      fg="#264653", font=(BODY_FONT, 12)).pack(side=LEFT)
+e_search = Entry(bar, font=(BODY_FONT, 13), width=16, relief="solid", bd=1)
+e_search.pack(side=LEFT, padx=10)
+e_search.bind("<Return>", showOne) #Pressing Enter in the box does the same as option 2
+
+l_title = Label(right, text="", bg="#fdfbf5", fg="#e76f51", font=(TITLE_FONT, 16, "bold"))
+l_title.grid(row=1, column=0, sticky=W, pady=(12, 6))
